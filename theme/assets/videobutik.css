@@ -1,0 +1,205 @@
+:root {
+  --vb-bg: 13, 2, 33;
+  --vb-surface: 26, 9, 51;
+  --vb-text: 240, 236, 255;
+  --vb-pink: 255, 42, 109;
+  --vb-cyan: 5, 217, 232;
+  --vb-yellow: 255, 214, 10;
+
+  --vb-font-display: 'Bungee', 'Impact', sans-serif;
+  --vb-font-mono: 'VT323', 'Courier New', monospace;
+
+  --font-heading-family: var(--vb-font-display);
+  --font-heading-weight: 400;
+  --font-body-family: 'Rubik', 'Helvetica Neue', Arial, sans-serif;
+}
+
+:root,
+[class*='color-scheme-'] {
+  --color-background: var(--vb-bg);
+  --gradient-background: rgb(var(--vb-bg));
+  --color-foreground: var(--vb-text);
+  --color-background-contrast: var(--vb-surface);
+  --color-shadow: var(--vb-pink);
+  --color-button: var(--vb-pink);
+  --color-button-text: var(--vb-bg);
+  --color-secondary-button: var(--vb-bg);
+  --color-secondary-button-text: var(--vb-cyan);
+  --color-link: var(--vb-cyan);
+  --color-badge-foreground: var(--vb-bg);
+  --color-badge-background: var(--vb-yellow);
+  --color-badge-border: var(--vb-yellow);
+}
+
+body {
+  color: rgba(var(--vb-text), 0.85);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.12) 3px
+  );
+  mix-blend-mode: multiply;
+}
+
+h1, h2, .h0, .h1, .h2 {
+  font-family: var(--vb-font-display);
+  letter-spacing: 0.02em;
+  color: rgb(var(--vb-text));
+  text-shadow:
+    0 0 4px rgba(var(--vb-pink), 0.9),
+    0 0 14px rgba(var(--vb-pink), 0.6),
+    0 0 28px rgba(var(--vb-pink), 0.35);
+}
+
+h3, h4, .h3, .h4 {
+  font-family: var(--vb-font-display);
+  letter-spacing: 0.02em;
+}
+
+.header-wrapper {
+  border-bottom: 2px solid rgb(var(--vb-pink));
+  box-shadow: 0 2px 18px rgba(var(--vb-pink), 0.45);
+}
+
+.header__heading-link,
+.header__heading-link .h2 {
+  font-family: var(--vb-font-display);
+  color: rgb(var(--vb-cyan));
+  text-shadow:
+    0 0 4px rgba(var(--vb-cyan), 1),
+    0 0 16px rgba(var(--vb-cyan), 0.7);
+  animation: vb-flicker 6s infinite;
+}
+
+@keyframes vb-flicker {
+  0%, 92%, 100% { opacity: 1; }
+  93% { opacity: 0.4; }
+  94% { opacity: 1; }
+  96% { opacity: 0.6; }
+  97% { opacity: 1; }
+}
+
+.header__menu-item {
+  font-family: var(--vb-font-mono);
+  font-size: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.header__menu-item:hover span,
+.header__active-menu-item {
+  color: rgb(var(--vb-pink));
+  text-decoration: none;
+}
+
+.product-card-wrapper .card {
+  background: rgb(var(--vb-surface));
+  border: 2px solid rgba(var(--vb-cyan), 0.35);
+  border-radius: 6px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.product-card-wrapper:hover .card {
+  transform: translateY(-6px) rotate(-1deg);
+  border-color: rgb(var(--vb-pink));
+  box-shadow: 0 0 22px rgba(var(--vb-pink), 0.55);
+}
+
+.product-card-wrapper .card,
+.product-card-wrapper .card__inner {
+  --ratio-percent: 150% !important;
+}
+
+.product-card-wrapper .card__media::after {
+  content: 'SPOLA TILLBAKA!';
+  position: absolute;
+  bottom: 10px;
+  right: 8px;
+  padding: 2px 8px;
+  font-family: var(--vb-font-mono);
+  font-size: 1.5rem;
+  color: rgb(var(--vb-bg));
+  background: rgb(var(--vb-cyan));
+  transform: rotate(-6deg);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+  z-index: 2;
+}
+
+.product-card-wrapper .card__heading {
+  font-family: var(--vb-font-display);
+  font-size: 1.5rem;
+  text-transform: uppercase;
+}
+
+.product-card-wrapper .card--standard > .card__content .card__information {
+  padding-left: 1.2rem;
+  padding-right: 1.2rem;
+}
+
+.price .price-item {
+  display: inline-block;
+  font-family: var(--vb-font-mono);
+  font-size: 2.2rem;
+  line-height: 1;
+  padding: 2px 8px;
+  color: rgb(var(--vb-bg));
+  background: rgb(var(--vb-yellow));
+  transform: rotate(-2deg);
+}
+
+.price .price-item.price-item--regular s,
+.price s.price-item {
+  background: transparent;
+  color: rgba(var(--vb-text), 0.5);
+}
+
+.button,
+.shopify-payment-button__button--unbranded {
+  font-family: var(--vb-font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: box-shadow 0.2s ease, transform 0.1s ease;
+}
+
+.button:not([disabled]):hover {
+  box-shadow: 0 0 18px rgba(var(--vb-pink), 0.8);
+}
+
+.button:not([disabled]):active {
+  transform: translateY(1px);
+}
+
+.button--secondary:not([disabled]):hover {
+  box-shadow: 0 0 18px rgba(var(--vb-cyan), 0.8);
+}
+
+.announcement-bar {
+  background: rgb(var(--vb-yellow));
+  color: rgb(var(--vb-bg));
+}
+
+.announcement-bar__message {
+  font-family: var(--vb-font-mono);
+  font-size: 1.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.footer {
+  border-top: 2px solid rgb(var(--vb-cyan));
+  box-shadow: 0 -2px 18px rgba(var(--vb-cyan), 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header__heading-link { animation: none; }
+  .product-card-wrapper:hover .card { transform: none; }
+}
