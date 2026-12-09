@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Batch Manager – Posters R Us</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700&family=VT323&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" type="module" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>Posters R Us <small>Batch Manager</small></h1>
+      <nav>
+        <a href="/" class="active">Batch</a>
+        <a href="/logs">Loggar</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 1. Välj åtgärd -->
+      <section class="panel">
+        <h2><span class="step-num">1</span>Vad vill du göra?</h2>
+        <div class="tabs" id="action-tabs">
+          <label><input type="radio" name="action" value="price" checked /><span>Ändra pris</span></label>
+          <label><input type="radio" name="action" value="inventory" /><span>Ändra lager</span></label>
+          <label><input type="radio" name="action" value="bundle" /><span>Skapa paket</span></label>
+        </div>
+      </section>
+
+      <section class="panel" id="select-panel">
+        <h2><span class="step-num">2</span>Välj affischer och varianter</h2>
+
+        <div class="row">
+          <label class="field">
+            <span>Sök</span>
+            <input type="search" id="search" placeholder="Filmtitel…" />
+          </label>
+          <label class="field">
+            <span>Serie</span>
+            <select id="series-filter"><option value="">Alla</option></select>
+          </label>
+          <label class="field">
+            <span>Lager under</span>
+            <input type="number" id="stock-filter" min="0" placeholder="t.ex. 10" />
+          </label>
+        </div>
+
+        <div class="row" style="margin-top: 16px">
+          <div class="field">
+            <span>Storlekar som påverkas</span>
+            <div class="checks" id="size-filters"></div>
+          </div>
+          <div class="field">
+            <span>Ram som påverkas</span>
+            <div class="checks" id="frame-filters"></div>
+          </div>
+        </div>
+
+        <p class="summary" id="selection-summary">Laddar affischer…</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><input type="checkbox" id="select-all" title="Markera alla synliga" /></th>
+                <th></th>
+                <th>Titel</th>
+                <th>Serie</th>
+                <th class="num">Pris</th>
+                <th class="num">Lager</th>
+              </tr>
+            </thead>
+            <tbody id="product-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2b. Välj serie (paket) -->
+      <section class="panel hidden" id="bundle-panel">
+        <h2><span class="step-num">2</span>Välj serie för paketet</h2>
+        <div class="row">
+          <label class="field">
+            <span>Serie</span>
+            <select id="bundle-series"></select>
+          </label>
+          <label class="field">
+            <span>Storlek i paketet</span>
+            <select id="bundle-size"></select>
+          </label>
+          <label class="field">
+            <span>Paketrabatt (%)</span>
+            <input type="number" id="bundle-discount" min="0" max="90" value="15" />
+          </label>
+        </div>
+        <p class="muted" id="bundle-info"></p>
+      </section>
+
+      <!-- 3. Hur? -->
+      <section class="panel" id="params-panel">
+        <h2><span class="step-num">3</span>Hur ska de ändras?</h2>
+
+        <div id="price-params" class="row">
+          <label class="field">
+            <span>Typ av ändring</span>
+            <select id="price-mode">
+              <option value="percent">Procent (+/−)</option>
+              <option value="amount">Kronor (+/−)</option>
+              <option value="set">Sätt exakt pris</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Värde</span>
+            <input type="number" id="price-value" value="-20" step="any" />
+          </label>
+          <label class="checks" style="margin-bottom: 10px">
+            <input type="checkbox" id="price-end9" checked /> Avrunda till pris som slutar på 9
+          </label>
+        </div>
+
+        <div id="inventory-params" class="row hidden">
+          <label class="field">
+            <span>Typ av ändring</span>
+            <select id="inventory-mode">
+              <option value="set">Sätt saldo till (inventering)</option>
+              <option value="adjust">Justera med (+/−)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Antal</span>
+            <input type="number" id="inventory-value" value="25" step="1" />
+          </label>
+        </div>
+
+        <p id="bundle-params-note" class="muted hidden">Paketet skapas som en ny produkt med samlad bild, beskrivning och rabatterat pris.</p>
+
+        <div class="actions">
+          <button id="preview-btn" class="secondary">Förhandsgranska</button>
+        </div>
+        <div id="form-message"></div>
+      </section>
+
+      <section class="panel hidden" id="preview-panel">
+        <h2><span class="step-num">4</span>Förhandsgranskning</h2>
+        <p class="summary" id="preview-summary"></p>
+        <div class="table-wrap">
+          <table>
+            <thead id="preview-head"></thead>
+            <tbody id="preview-rows"></tbody>
+          </table>
+        </div>
+        <div class="actions">
+          <button id="run-btn">Kör ändringarna</button>
+          <button id="cancel-btn" class="secondary">Avbryt</button>
+        </div>
+        <div id="run-message"></div>
+      </section>
+    </main>
+  </body>
+</html>
