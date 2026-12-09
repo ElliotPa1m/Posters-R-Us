@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loggar – Posters R Us Batch Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700&family=VT323&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/logs.js" type="module" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>Posters R Us <small>Batch Manager</small></h1>
+      <nav>
+        <a href="/">Batch</a>
+        <a href="/logs" class="active">Loggar</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>Alla batch-körningar</h2>
+        <p class="muted">Varje körning loggas med tid, åtgärd, inställningar och varje enskild ändring (gammalt → nytt värde). Klicka på en rad för detaljer.</p>
+        <div class="table-wrap" style="max-height: none">
+          <table>
+            <thead>
+              <tr>
+                <th>Tid</th>
+                <th>Åtgärd</th>
+                <th>Inställningar</th>
+                <th class="num">Ändringar</th>
+                <th class="num">Tid (ms)</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="log-rows">
+              <tr><td colspan="6" class="muted">Laddar…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel hidden" id="detail-panel">
+        <h2 id="detail-title"></h2>
+        <p class="summary" id="detail-summary"></p>
+        <div id="detail-error"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Produkt</th>
+                <th>Variant / innehåll</th>
+                <th class="num">Före</th>
+                <th class="num">Efter</th>
+                <th>Resultat</th>
+              </tr>
+            </thead>
+            <tbody id="detail-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
