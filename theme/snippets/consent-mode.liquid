@@ -1,0 +1,77 @@
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+
+  gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    personalization_storage: 'denied',
+    functionality_storage: 'granted',
+    security_storage: 'granted',
+    wait_for_update: 500,
+  });
+  gtag('set', 'ads_data_redaction', true);
+
+  (function () {
+    var lastState = null;
+
+    function applyConsent(state) {
+      var key = JSON.stringify(state);
+      if (key === lastState) return;
+      lastState = key;
+
+      var ads = state.marketing ? 'granted' : 'denied';
+      gtag('consent', 'update', {
+        analytics_storage: state.analytics ? 'granted' : 'denied',
+        ad_storage: ads,
+        ad_user_data: ads,
+        ad_personalization: ads,
+        personalization_storage: state.preferences ? 'granted' : 'denied',
+      });
+
+      dataLayer.push({
+        event: 'shopify_consent_update',
+        consent_analytics: state.analytics,
+        consent_marketing: state.marketing,
+        consent_preferences: state.preferences,
+      });
+    }
+
+    document.addEventListener('visitorConsentCollected', function (event) {
+      applyConsent({
+        analytics: event.detail.analyticsAllowed,
+        marketing: event.detail.marketingAllowed,
+        preferences: event.detail.preferencesAllowed,
+      });
+    });
+
+    function loadCustomerPrivacy() {
+      if (!window.Shopify || typeof window.Shopify.loadFeatures !== 'function') return;
+      window.Shopify.loadFeatures(
+        [{ name: 'consent-tracking-api', version: '1.0' }],
+        function (error) {
+          if (error) {
+            console.warn('[consent-mode] Kunde inte ladda Customer Privacy API', error);
+            return;
+          }
+          var privacy = window.Shopify.customerPrivacy;
+          applyConsent({
+            analytics: privacy.analyticsProcessingAllowed(),
+            marketing: privacy.marketingAllowed(),
+            preferences: privacy.preferencesProcessingAllowed(),
+          });
+        }
+      );
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', loadCustomerPrivacy);
+    } else {
+      loadCustomerPrivacy();
+    }
+  })();
+</script>
