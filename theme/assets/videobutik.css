@@ -203,3 +203,18 @@ h3, h4, .h3, .h4 {
   .header__heading-link { animation: none; }
   .product-card-wrapper:hover .card { transform: none; }
 }
+
+:root {
+  color-scheme: dark;
+}
+
+select option,
+select optgroup {
+  background-color: rgb(var(--vb-surface));
+  color: rgb(var(--vb-text));
+}
+
+select option:checked {
+  background-color: rgb(var(--vb-pink));
+  color: rgb(var(--vb-bg));
+}
