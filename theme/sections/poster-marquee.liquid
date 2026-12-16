@@ -1,0 +1,167 @@
+{{ 'section-poster-marquee.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign source = section.settings.collection
+  if source == blank
+    assign source = collections.all
+  endif
+  assign poster_limit = section.settings.poster_count
+-%}
+
+<section
+  class="poster-marquee color-{{ section.settings.color_scheme }}"
+  style="--marquee-duration: {{ section.settings.speed }}s; --poster-height: {{ section.settings.poster_height }}px;"
+  aria-labelledby="PosterMarquee-{{ section.id }}"
+>
+  <div class="poster-marquee__header page-width">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="poster-marquee__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    <h2 id="PosterMarquee-{{ section.id }}" class="poster-marquee__heading h1">
+      {{ section.settings.heading | escape }}
+    </h2>
+    {%- if section.settings.text != blank -%}
+      <div class="poster-marquee__text rte">{{ section.settings.text }}</div>
+    {%- endif -%}
+  </div>
+
+  {%- if source.products_count > 0 -%}
+    <div class="poster-marquee__window">
+    <div class="poster-marquee__viewport">
+      {%- for copy in (1..2) -%}
+        <ul class="poster-marquee__track" {% if copy == 2 %}aria-hidden="true"{% endif %}>
+          {%- for product in source.products limit: poster_limit -%}
+            {%- if product.featured_image != blank -%}
+              <li class="poster-marquee__item">
+                <a
+                  href="{{ product.url }}"
+                  class="poster-marquee__link"
+                  {% if copy == 2 %}tabindex="-1"{% endif %}
+                >
+                  {{
+                    product.featured_image
+                    | image_url: width: 480
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '240, 360, 480',
+                      sizes: '240px',
+                      alt: product.title,
+                      class: 'poster-marquee__image'
+                  }}
+                  <span class="poster-marquee__label">
+                    <span class="poster-marquee__title">{{ product.title | escape }}</span>
+                    <span class="poster-marquee__price">
+                      {%- if product.price_varies -%}Från {% endif -%}
+                      {{- product.price_min | money_without_trailing_zeros -}}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endfor -%}
+    </div>
+    </div>
+  {%- else -%}
+    <p class="page-width">Välj en produktserie med affischer i temaredigeraren.</p>
+  {%- endif -%}
+
+  {%- if section.settings.button_label != blank -%}
+    <div class="poster-marquee__actions page-width">
+      <a
+        href="{{ section.settings.button_link | default: source.url }}"
+        class="button"
+      >
+        {{- section.settings.button_label | escape -}}
+      </a>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Affischband",
+  "tag": "div",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Liten rubrik ovanför",
+      "default": "Nu på hyllan"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Rubrik",
+      "default": "Kultklassiker på väggen"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Filmaffischer i tre storlekar – med eller utan ram.</p>"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Produktserie",
+      "info": "Lämnas tom för att visa alla produkter."
+    },
+    {
+      "type": "range",
+      "id": "poster_count",
+      "label": "Antal affischer",
+      "min": 4,
+      "max": 30,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "poster_height",
+      "label": "Affischhöjd",
+      "min": 200,
+      "max": 480,
+      "step": 20,
+      "unit": "px",
+      "default": 360
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Tid för ett varv",
+      "info": "Högre värde = långsammare band.",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "s",
+      "default": 60
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Knapptext",
+      "default": "Bläddra bland alla affischer"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Knapplänk",
+      "info": "Lämnas tom för att länka till vald produktserie."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Färgschema",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Affischband"
+    }
+  ]
+}
+{% endschema %}
